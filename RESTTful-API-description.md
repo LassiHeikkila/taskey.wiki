@@ -64,16 +64,6 @@ High level overview of `taskey` is that it will be a task scheduling service tha
 
 It will have a REST API to configure devices, tasks, user accounts & organizations.
 
-Computers can register themselves to be clients on the service, belonging to an organization.
-Registered clients can use the REST API to fetch tasks and schedules belonging to them.
-
-Service will also have a real-time API to trigger actions immediately and for registered clients to report presence.
-
-Access control is critically important. Users cannot do anything with resources belonging to other organizations.
-
-Registered clients should only execute actions that it can trust.
-Client should verify server connection by checking the certificate.
-
 `taskey` is not intended for continuous workloads or as a remote access mechanism. More like configuring a cronjob remotely.
 
 Example use cases:
@@ -108,7 +98,25 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
+Users can define tasks and store them with the service.  
+Users can assign those tasks to be performed on a schedule by registered machines.  
+Users can only interact with resources if they are part of the organization that owns the resources.  
+Users can also execute tasks on-demand on registered clients that are online.  
+
+Computers can register themselves to be clients on the service, belonging to an organization.  
+Registered clients can use the REST API to fetch tasks and schedules belonging to them.  
+Registered clients should then execute those tasks based on the schedule or on-demand.  
+Registered clients will periodically check for latest schedule information, download new task definitions, etc.  
+Registered clients will also periodically let the service know that they are online.  
+When registered client executes a task, it will tell the service what the outcome was.  
+
+Tasks can be pretty much anything that a computer can do, but support will be implemented for doing HTTP requests, as well as executing commands and scripts.  
+Registered clients will be running a daemon that performs the necessary communication with the service, keeps track of schedule, and executes the tasks.  
+
+Overall architecture:  
 ![Overall diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/taskey-overall.drawio.svg)
+
+Detailed look at application design:  
 ![Application diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/app-logic-diagram.drawio.svg)
 
 ---
