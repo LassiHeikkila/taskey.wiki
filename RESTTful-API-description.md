@@ -108,7 +108,8 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+![Overall diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/taskey-overall.drawio.svg)
+![Application diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/app-logic-diagram.drawio.svg)
 
 ---
 
