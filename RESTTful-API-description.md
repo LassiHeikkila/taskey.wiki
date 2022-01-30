@@ -69,7 +69,7 @@ It will have a REST API to configure devices, tasks, user accounts & organizatio
 Example use cases:
 - register a raspberry pi on the service and use the service to toggle output pins to turn on lights
 - connect a bunch of computers and schedule backups to be taken at the same time everyday
--
+- schedule & adjust local home automation system that is otherwise offline
 
 ---
 
@@ -98,9 +98,10 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
+Users can retrieve a list of machines they are authorized to use.  
+Users can only interact with resources if they are part of the organization that owns the resources.  
 Users can define tasks and store them with the service.  
 Users can assign those tasks to be performed on a schedule by registered machines.  
-Users can only interact with resources if they are part of the organization that owns the resources.  
 Users can also execute tasks on-demand on registered clients that are online.  
 
 Computers can register themselves to be clients on the service, belonging to an organization.  
@@ -112,6 +113,9 @@ When registered client executes a task, it will tell the service what the outcom
 
 Tasks can be pretty much anything that a computer can do, but support will be implemented for doing HTTP requests, as well as executing commands and scripts.  
 Registered clients will be running a daemon that performs the necessary communication with the service, keeps track of schedule, and executes the tasks.  
+
+Concept diagram:
+![Concept diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/taskey-concept.drawio.svg)
 
 Overall architecture:  
 ![Overall diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/taskey-overall.drawio.svg)
@@ -135,9 +139,19 @@ Describe at least two clients or services that could use your Web API. You must 
 
 ---
 
-:pencil2: *Write your text here*
+First client is the human user configuring what they want to happen.  
 
+The user may define tasks by POSTing a task definition to the `/task` endpoint.  
+The endpoint will naturally support modification and deletion using PUT and DELETE methods.  
+The endpoint will also support fetching of task definitions using the GET method.  
 
+The user may assign tasks to be performed on a schedule by POSTing a schedule to the `/schedule` endpoint.
+Schedule fetching can be done by sending a GET request the the endpoint.  
+Modification and removal of a schedule is done with PUT and DELETE requests to the endpoint.  
+
+The second client is the machine where tasks should be executed.  
+A daemon running on the machine will periodically GET the machine schedule from the service.  
+When a task is performed, the daemon will POST the outcome to the service `/result` endpoint.  
 
 ## Related work
 <details>
