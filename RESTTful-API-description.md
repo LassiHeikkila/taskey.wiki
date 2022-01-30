@@ -170,16 +170,16 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ---
 
 There is [cron-job.org](https://cron-job.org/en/) which is functionally similar to `taskey`, except that it runs the jobs on the server, not on a target machine.  
+The API there provides endpoints for configuring jobs, managing user accounts, and viewing job execution history.  
 
 API seems to be a CRUD style API, as each request done by the frontend looks to be a POST request to the backend with requested action specified in a header field.  
 This can be seen [here](https://github.com/pschlan/cron-job.org/blob/9484e66738701879eae6d57eebdc48b218d5fff9/frontend/src/utils/API.js#L10).  
 The API is implemented in PHP, which I'm not that familiar with, but it seems there are individual endpoints defined for every possible action here: [source](https://github.com/pschlan/cron-job.org/tree/master/api/apimethods).  
-For example, for managing jobs, there are `CreateJob.php`, `UpdateJob.php`, `DeleteJob.php`, `CloneJob.php`, and `GetJobs.php`.
-The API is used by the same project's frontend.
+For example, for managing jobs, there are `CreateJob.php`, `UpdateJob.php`, `DeleteJob.php`, `CloneJob.php`, and `GetJobs.php`.  
+The API is used by the same project's [frontend](https://github.com/pschlan/cron-job.org/tree/master/frontend).  
 
-There are also several "remote control" type apps as well as remote desktop software, but they are GUI based tools used for controlling one machine at a time.  
-
-
+There are also several "remote control" type apps, as well as remote desktop software, but they are GUI based tools used for controlling one machine at a time.  
+Of course, regular `cron` exists as well, but that requires direct access to the target machine and knowledge how to use it.  
 
 ---
 
