@@ -77,15 +77,128 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+### Table descriptions
+#### organizations
+This is a table containing records for organizations, which are entities that users, machines, and task definitions belong to.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-|||||||
-|||||||
-|||||||
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|name|string|not empty|name of the organization|unique||
+|created_at|datetime||when organization was created|||
+|updated_at|datetime||when organization was updated|||
+|deleted_at|datetime||when organization was deleted|||
 
+#### users
+This is a table containing records for users, i.e. entities representing human clients.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|name|string|not empty|name of the user|unique||
+|role|integer|not null|bitmap of access roles (user\|maintainer\|admin\|root)|||
+|organization_id|uint|not empty|which organization this user belongs to|not null|foreign key to organizations table|
+|created_at|datetime||when user was created|||
+|updated_at|datetime||when user was updated|||
+|deleted_at|datetime||when user was deleted|||
+
+#### machines
+This is a table containing records for machines, i,e, entities representing machine clients.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|name|string|not empty|name of the machine|unique||
+|description|string|not empty|textual description of the machine to help user identify it|unique||
+|os|string||operating system name|unique||
+|arch|string||system architecture, e.g. "armv6l" or "x86_64"|unique||
+|organization_id|uint|not empty|which organization this machine belongs to|not null|foreign key to organizations table|
+|schedule_id|uint|not empty||unique|foreign key to schedules table|
+|created_at|datetime||when machine was created|||
+|updated_at|datetime||when machine was updated|||
+|deleted_at|datetime||when machine was deleted|||
+
+#### tasks
+This is a table containing task definitions, i.e. what the machine clients should do.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|name|string|not empty|name of the task|unique||
+|description|string|not empty|textual description of the task to help user understand it|unique||
+|content|byte array||what should actually be done. Application will likely use JSON, but using byte array for now|||
+|organization_id|uint|not empty|which organization this task definition belongs to|not null|foreign key to organizations table|
+|created_at|datetime||when task was created|||
+|updated_at|datetime||when task was updated|||
+|deleted_at|datetime||when task was deleted|||
+
+#### schedules
+This is a table containing schedule definitions, i.e. when a machine client should do something.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|content|byte array||definition of the schedule. Application will likely use JSON, but using byte array for now|||
+|machine_id|uint|not empty|which machine this schedule is for|not null|foreign key to machines table|
+|created_at|datetime||when schedule was created|||
+|updated_at|datetime||when schedule was updated|||
+|deleted_at|datetime||when schedule was deleted|||
+
+#### login_infos
+This is a table containing login information, i.e. username and password for user accounts.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|username|string|not null||unique||
+|password|string|not null||||
+|user_id|uint|not empty|which user this login is for|not null|foreign key to users table|
+|created_at|datetime||when login_info was created|||
+|updated_at|datetime||when login_info was updated|||
+|deleted_at|datetime||when login_info was deleted|||
+
+#### user_tokens
+This is a table containing user access tokens. Used for authentication when username+password is not a good fit.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|value|uuid|not null||unique||
+|expiration|datetime|not null|when will this token stop being valid|||
+|user_id|uint|not empty|which user this token is for|not null|foreign key to users table|
+|created_at|datetime||when token was created|||
+|updated_at|datetime||when token was updated|||
+|deleted_at|datetime||when token was deleted|||
+
+#### machine_tokens
+This is a table containing machine access tokens. Used by machine clients for authentication.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|value|uuid|not null||unique||
+|expiration|datetime|not null|when will this token stop being valid|||
+|machine_id|uint|not empty|which machine this token is for|not null|foreign key to machines table|
+|created_at|datetime||when token was created|||
+|updated_at|datetime||when token was updated|||
+|deleted_at|datetime||when token was deleted|||
+
+#### records
+This is a table containing log records of task execution.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:--------------------:|:-----------------: |:--------:|
+|id|uint|not null|id of the row|unique|primary key|
+|executed_at|datetime||when task was executed (finished)|||
+|status|integer||status code / exit code of the task|||
+|output|text||what the task output was (e.g. what script printed)|||
+|machine_id|uint|not empty|which machine performed the task|not null|foreign key to machines table|
+|task_id|uint|not empty|which task was performed|not null|foreign key to tasks table|
+|created_at|datetime||when record was created|||
+|updated_at|datetime||when record was updated|||
+|deleted_at|datetime||when record was deleted|||
+
+### Schema diagram
 ![](uploads/database-schema.png)
 
 ---
@@ -121,15 +234,17 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+Implementation found [here](https://github.com/LassiHeikkila/taskey/tree/main/internal/db). There is no script for producing example data yet.
+
+[Main executable](https://github.com/LassiHeikkila/taskey/blob/main/cmd/taskey/main.go) can connect to Postgres and initialize the tables. Address is hardcoded to work with container set up with [docker-compose](https://github.com/LassiHeikkila/taskey/blob/main/docker-compose.yaml). Adminer can then be used to see what the tables look like.
+
+[Test code](https://github.com/LassiHeikkila/taskey/blob/main/internal/db/db_test.go) sets up Postgres container and creates, queries, updates and deletes data.
 
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||||
-||||
-||||
-||||
-||||
+|Design|Lassi Heikkilä|8h|
+|Implementation|Lassi Heikkilä|16h|
+|Documentation|Lassi Heikkilä|4h|
