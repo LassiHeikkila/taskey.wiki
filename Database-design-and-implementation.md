@@ -82,11 +82,11 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|||||||
+|||||||
+|||||||
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+![](uploads/database-schema.png)
 
 ---
 
@@ -102,7 +102,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 <li>The ORM models and functions</li>
 <li>A <var>.sql dump</var> of a database or the <var>.db file</var> (if you are using SQlite). You must provide a populated database in order to test your models.</li>
 <li>The scripts used to generate your database (if any)</li>
-<li>If you are using python, the requirements.txt file.</li> 
+<li>If you are using python, the requirements.txt file.</li>
 
 <li>A README.md file containing:
 	<ul>
@@ -125,11 +125,11 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-## Resources allocation 
+## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
+||||
