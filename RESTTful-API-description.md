@@ -187,12 +187,5 @@ Of course, regular `cron` exists as well, but that requires direct access to the
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-| API design                      | Lassi Heikkilä | 20h |
-| Database design                 | Lassi Heikkilä | 20h |
-| DB integration implementation   | Lassi Heikkilä | 40h |
-| HTTP server implementation      | Lassi Heikkilä | 40h |
-| Frontend MVP implementation     | Lassi Heikkilä | 20h |
-| Daemon MVP implementation       | Lassi Heikkilä | 20h |
-| Real-time API design            | Lassi Heikkilä | 20h |
-| Server real-time API support    | Lassi Heikkilä | 20h |
-| Daemon real-time API support    | Lassi Heikkilä | 20h |
+| Planning       | Lassi Heikkilä | 10h |
+| Documentation  | Lassi Heikkilä | 6h |
