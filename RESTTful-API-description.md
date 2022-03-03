@@ -115,13 +115,13 @@ Tasks can be pretty much anything that a computer can do, but support will be im
 Registered clients will be running a daemon that performs the necessary communication with the service, keeps track of schedule, and executes the tasks.  
 
 Concept diagram:
-![Concept diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/taskey-concept.drawio.svg)
+![Concept diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/docs/taskey-concept.drawio.svg)
 
 Overall architecture:  
-![Overall diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/taskey-overall.drawio.svg)
+![Overall diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/docs/taskey-overall.drawio.svg)
 
 Detailed look at application design:  
-![Application diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/app-logic-diagram.drawio.svg)
+![Application diagram](https://raw.githubusercontent.com/LassiHeikkila/taskey/main/docs/app-logic-diagram.drawio.svg)
 
 ---
 
