@@ -54,10 +54,21 @@ A list of all implemented resources. Consider that you do not need to implement 
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|  Resource name       | Resource url                                               | Resource description      | Supported Methods      | Implemented |
+|:-------------------: |:----------------------------------------------------------:|:-------------------------:|:----------------------:|:-----------:|
+|Organization          | /api/v1/organizations/{organization_id}/                   |                           | GET, PUT, DELETE       | Yes         |
+|UserCollection        | /api/v1/{organization_id}/users/                           |                           | GET, POST              | Yes         |
+|User                  | /api/v1/{organization_id}/users/{user_id}/                 |                           | GET, PUT, DELETE       | Yes         |
+|UserToken             | /api/v1/{organization_id}/users/{user_id}/tokens/          | Create access token       | POST                   | Yes         |
+|MachineCollection     | /api/v1/{organization_id}/machines/                        |                           | GET, POST              | Yes         |
+|Machine               | /api/v1/{organization_id}/machines/{machine_id}/           |                           | GET, PUT, DELETE       | Yes         |
+|MachineToken          | /api/v1/{organization_id}/machines/{machine_id}/tokens/    | Create access token       | POST                   | Yes         |
+|Schedule              | /api/v1/{organization_id}/machines/{machine_id}/schedule/  | Manage machine schedule   | GET, POST, PUT, DELETE | Yes         |
+|Task                  | /api/v1/{organization_id}/tasks/{task_id}/                 |                           | GET, PUT, DELETE       | Yes         |
+|TaskCollection        | /api/v1/{organization_id}/tasks/                           |                           | GET, POST              | Yes         |
+|Record                | /api/v1/{organization_id}/machines/{machine_id}/records/{record_id}/ |                 | GET, DELETE            | Partially   |
+|RecordCollection      | /api/v1/{organization_id}/machines/{machine_id}/records/   | View and create records   | GET, POST              | Partially   |
+
 
 ---
 
@@ -84,14 +95,20 @@ A list of all implemented resources. Consider that you do not need to implement 
 		</ul>
 	</li>
 </ol>
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
+<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail).
 &nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links to the course material.</strong>
 </bloquote>
 
 </details>
 
 ---
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+
+[Source code](https://github.com/LassiHeikkila/taskey)  
+[API](https://github.com/LassiHeikkila/taskey/tree/main/internal/api)  
+Especially interesting:  
+- [routing](https://github.com/LassiHeikkila/taskey/blob/main/internal/api/routes.go)
+- [middleware](https://github.com/LassiHeikkila/taskey/blob/main/internal/api/middleware.go)
+- [request handlers (there's a lot of them)](https://github.com/LassiHeikkila/taskey/blob/main/internal/api/request_handlers.go)
 
 ---
 
@@ -130,7 +147,9 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+
+Tests are run by a Github Actions workflow, so results can be viewed here: -> [![Go](https://github.com/LassiHeikkila/taskey/actions/workflows/go.yml/badge.svg)](https://github.com/LassiHeikkila/taskey/actions/workflows/go.yml)  
+Coverage is quite low at the moment. Definitely more tests, especially non-happy-path tests are needed.  
 
 ---
 
@@ -149,7 +168,13 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+Each endpoint is stateless. No knowledge of previous requests are used when processing a request.
+
+Each resource is uniquely addressable by a combination of identifiers.
+
+Interface is quite uniform and makes logical sense (in authors personal opinion).  
+HTTP verbs match with the actions performed based on the requests.  
+API is CRUD style, so POST => Create, GET => Read, PUT => Update, DELETE => Delete.
 
 ---
 
@@ -178,7 +203,8 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+No URL converters implemented. Endpoints use variables in the paths but they are not automatically converted.  
+In my opinion, URL converters are not a very good fit with `github.com/gorilla/mux`. It felt much more natural to use the arguments as is and do lookups when needed.
 
 ---
 
@@ -189,13 +215,15 @@ Write a short rationale of how URL converters are used, including your thoughts 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you used JSON schema validation</strong>
 </summary>
 <bloquote>
-Write a short description of your JSON schemas, including key decision making for choosing how to validate each field. 
+Write a short description of your JSON schemas, including key decision making for choosing how to validate each field.
 </bloquote>
 </details>
 
 ---
 
-:pencil2: *Write your text here*
+No schema validation at this time. Definitely should be added later, just running short on time.
+
+Only "schema validation" done is to check that record ID is an integer.
 
 ---
 
@@ -212,7 +240,8 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+No caching implemented. Also not setting any cache control headers.
+Individual resources are small, except maybe for collections, so caching is not important for now.  
 
 ---
 
@@ -229,16 +258,15 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+Every request except for a few special endpoints is authenticated.
+
+Two authentication schemes are used, one for interactive (browser, etc.) use with Bearer tokens and one for scripted use with generated API keys.
+
+Additionally, a role-based access control system is used where user must have a specific role to perform some actions, e.g. be administrator to DELETE a user account.
 
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-
-
+|Everything|Lassi Heikkilä|60h|
