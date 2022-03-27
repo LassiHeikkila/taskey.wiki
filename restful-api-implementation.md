@@ -103,12 +103,12 @@ A list of all implemented resources. Consider that you do not need to implement 
 
 ---
 
-[Source code](https://github.com/LassiHeikkila/taskey)  
-[API](https://github.com/LassiHeikkila/taskey/tree/main/internal/api)  
+[Source code](https://github.com/LassiHeikkila/taskey/tree/deliverable3)  
+[API](https://github.com/LassiHeikkila/taskey/tree/deliverable3/internal/api)  
 Especially interesting:  
-- [routing](https://github.com/LassiHeikkila/taskey/blob/main/internal/api/routes.go)
-- [middleware](https://github.com/LassiHeikkila/taskey/blob/main/internal/api/middleware.go)
-- [request handlers (there's a lot of them)](https://github.com/LassiHeikkila/taskey/blob/main/internal/api/request_handlers.go)
+- [routing](https://github.com/LassiHeikkila/taskey/blob/deliverable3/internal/api/routes.go)
+- [middleware](https://github.com/LassiHeikkila/taskey/blob/deliverable3/internal/api/middleware.go)
+- [request handlers (there's a lot of them)](https://github.com/LassiHeikkila/taskey/blob/deliverable3/internal/api/request_handlers.go)
 
 ---
 
