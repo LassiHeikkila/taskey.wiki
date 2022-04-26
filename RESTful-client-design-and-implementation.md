@@ -10,7 +10,7 @@
 </summary>
 
 <bloquote>
-In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP or JSP).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4. 
+In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP or JSP).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4.
 
 </strong>
 <h3>CHAPTER GOALS</h3>
@@ -57,6 +57,25 @@ You must provide a description of the application. You must clarify which are th
 
 ---
 
+I've created a web app that integrates with the API provided by [`taskey`](https://github.com/LassiHeikkila/taskey).
+
+The web app is written with [`React`](https://reactjs.org/) and does queries using the browser [`Fetch API`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) and utilizing [`react-query`](https://react-query.tanstack.com/) for data caching.
+
+Most components used by the app are from [`React Bootstrap`](https://react-bootstrap.github.io/).
+
+Some state management (mainly login state) is done using [`React Redux`](https://react-redux.js.org/).
+
+The application is deployed using [`Heroku`](https://www.heroku.com/home) at [taskey-frontend.herokuapp.com/](https://taskey-frontend.herokuapp.com/).
+
+The application can be used to
+define machines and tasks,
+adding users to organization,
+controlling user roles (i.e. what they are allowed to do),
+defining machine schedules,
+and viewing records (outcome of tasks).
+
+---
+
 ### Functional requirements
 
 <details>
@@ -72,12 +91,25 @@ Provide a use case diagram of your application. For each case, specify which is 
 </details>
 
 ---
+#### `Authentication` endpoint / `LoginInfo` resource
+![Authentication use cases](uploads/use-case-diagrams/UseCaseDiagram-auth.jpg)
 
+#### `Machines` endpoint & resource
+![Machines use cases](uploads/use-case-diagrams/UseCaseDiagram-machines.jpg)
 
-:pencil2: *Write here your text*
+#### `Records` endpoint & resource
+![Records use cases](uploads/use-case-diagrams/UseCaseDiagram-records.jpg)
+
+#### `Schedules` endpoint & resource
+![Schedules use cases](uploads/use-case-diagrams/UseCaseDiagram-schedules.jpg)
+
+#### `Tasks` endpoint & resource
+![Tasks use cases](uploads/use-case-diagrams/UseCaseDiagram-tasks.jpg)
+
+#### `Users` endpoint & resource
+![Users use cases](uploads/use-case-diagrams/UseCaseDiagram-users.jpg)
 
 ---
-
 
 ## Client design
 ### GUI layout
@@ -164,7 +196,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 </summary>
 
 <bloquote>
-You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.). 
+You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.).
 
 </bloquote>
 
@@ -200,8 +232,8 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
+||||
