@@ -213,6 +213,8 @@ Below are only a select few screenshots.
 #### Main view
 ![Main view](uploads/ui-screenshots/main-view.png)
 
+(Sign up form not implemented yet)
+
 #### Login view
 ![Login view](uploads/ui-screenshots/login-view.png)
 
