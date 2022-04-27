@@ -57,18 +57,7 @@ You must provide a description of the application. You must clarify which are th
 
 ---
 
-I've created a web app that integrates with the API provided by [`taskey`](https://github.com/LassiHeikkila/taskey).
-
-The web app is written with [`React`](https://reactjs.org/) and does queries using the browser [`Fetch API`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) and utilizing [`react-query`](https://react-query.tanstack.com/) for data caching.
-
-Most components used by the app are from [`React Bootstrap`](https://react-bootstrap.github.io/).
-Two additional components are also used:
-- [React-Select](https://react-select.com/)
-- [React-Syntax-Highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter)
-
-Some state management (mainly login state) is done using [`React Redux`](https://react-redux.js.org/).
-
-The application is deployed using [`Heroku`](https://www.heroku.com/home) at [taskey-frontend.herokuapp.com/](https://taskey-frontend.herokuapp.com/).
+[`taskey-frontend`](https://github.com/LassiHeikkila/taskey-frontend) is a web application that can be used to interact with the `taskey` service.
 
 The application can be used to
 define machines and tasks,
@@ -201,6 +190,37 @@ Logout is always possible by clicking logout button on top right.
 
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
 [taskey-frontend repository](https://github.com/LassiHeikkila/taskey-frontend), deployed at [taskey-frontend.herokuapp.com](https://taskey-frontend.herokuapp.com/).
+
+I've created a web app that integrates with the API provided by [`taskey`](https://github.com/LassiHeikkila/taskey).
+
+The web app is written with [`React`](https://reactjs.org/) and does queries using the browser [`Fetch API`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) and utilizing [`react-query`](https://react-query.tanstack.com/) for data caching.
+
+Most components used by the app are from [`React Bootstrap`](https://react-bootstrap.github.io/).
+
+Two additional components are also used:
+- [React-Select](https://react-select.com/)
+- [React-Syntax-Highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter)
+
+Some state management (mainly login state) is done using [`React Redux`](https://react-redux.js.org/).
+
+The application is deployed using [`Heroku`](https://www.heroku.com/home) at [taskey-frontend.herokuapp.com/](https://taskey-frontend.herokuapp.com/).
+
+### Screenshots
+Below are only a select few screenshots.
+
+[All screenshots can be viewed here.](uploads/ui-screenshots)
+
+#### Main view
+![Main view](uploads/ui-screenshots/main-view.png)
+
+#### Login view
+![Login view](uploads/ui-screenshots/login-view.png)
+
+#### Machines view
+![Machines view](uploads/ui-screenshots/machines-view.png)
+
+#### User editing view
+![User edit view](uploads/ui-screenshots/users-edit-view.png)
 
 ---
 
