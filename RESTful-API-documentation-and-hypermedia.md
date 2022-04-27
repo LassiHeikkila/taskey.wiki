@@ -74,14 +74,14 @@ Include a state diagram of your application, in which each resource is a state. 
 </summary>
 
 <bloquote>
-<p>Use any of the tools presented in Exercise 3 to document the API. 
+<p>Use any of the tools presented in Exercise 3 to document the API.
 
 For all resources you must cover:
 <ul>
 <li>The possible HTTP methods exposed by this resource</li>
 <li>The headers in the request and responses</li>
 <li>The media type utilized (in the response Content-Type header). If you are utilizing your own media-type you must describe it in the section Own media type implementation.</li>
-<li>If you are using an hypermedia type you must provide the profile utilized, including. 
+<li>If you are using an hypermedia type you must provide the profile utilized, including.
 <ul>
 <li>Link relations. Include methods and format of the requests if they are defined in the media type. Use as much as possible IANA defined relations.</li>
 <li>Semantic descriptors. If you utilize a descriptor used in some other profile (e.g. <a href="http://schema.org/docs/schemas.html">schema.org</a>) provide the link. </li>
@@ -96,9 +96,10 @@ For all resources you must cover:
 
 ---
 
+API is documented using OpenAPI format.
+Source file can be found [here](https://github.com/LassiHeikkila/taskey/blob/main/docs/openapi.yml).
 
-:pencil2: <strong>Put the link to your API documentation here</strong>
-
+API documentation can also be viewed [here](https://taskey-service.herokuapp.com/api/v1/).
 
 ---
 
@@ -116,7 +117,7 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <strong>Write your description here</strong>
+Hypermedia is not used.
 
 
 ---
@@ -124,7 +125,7 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
