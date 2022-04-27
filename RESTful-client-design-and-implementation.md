@@ -62,6 +62,9 @@ I've created a web app that integrates with the API provided by [`taskey`](https
 The web app is written with [`React`](https://reactjs.org/) and does queries using the browser [`Fetch API`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) and utilizing [`react-query`](https://react-query.tanstack.com/) for data caching.
 
 Most components used by the app are from [`React Bootstrap`](https://react-bootstrap.github.io/).
+Two additional components are also used:
+- [React-Select](https://react-select.com/)
+- [React-Syntax-Highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter)
 
 Some state management (mainly login state) is done using [`React Redux`](https://react-redux.js.org/).
 
