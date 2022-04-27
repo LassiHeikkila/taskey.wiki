@@ -127,7 +127,19 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+![UI layout main](uploads/ui-layouts/UI-layout-main.jpg)
+
+![UI layout logged in](uploads/ui-layouts/UI-layout-loggedin.jpg)
+
+![UI layout machines tab](uploads/ui-layouts/UI-layout-machines.jpg)
+
+![UI layout schedules tab](uploads/ui-layouts/UI-layout-schedules.jpg)
+
+![UI layout tasks tab](uploads/ui-layouts/UI-layout-tasks.jpg)
+
+![UI layout users tab](uploads/ui-layouts/UI-layout-users.jpg)
+
+![UI layout records tab](uploads/ui-layouts/UI-layout-records.jpg)
 
 ---
 
@@ -147,7 +159,11 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+Before logging in, only log-in view is reachable. Log-in view is a simple form with fields for username and password.
+
+Once logged in, every view is reachable directly from every other view, using a navigation bar with "tab-like" buttons.
+
+Logout is always possible by clicking logout button on top right.
 
 ## Client implementation
 
