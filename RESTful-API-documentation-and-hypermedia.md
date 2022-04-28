@@ -125,7 +125,5 @@ Hypermedia is not used.
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||||
-||||
-||||
-||||
+|Document API|Lassi Heikkilä|30h|
+|Write remaining documentation|Lassi Heikkilä|12h|
