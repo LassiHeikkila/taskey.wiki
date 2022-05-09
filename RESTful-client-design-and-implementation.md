@@ -224,11 +224,15 @@ Below are only a select few screenshots.
 #### User editing view
 ![User edit view](uploads/ui-screenshots/users-edit-view.png)
 
+### Demo
+I've recorded a short demo of the whole UI [here](https://github.com/LassiHeikkila/taskey-frontend#demo).
+
 ---
 
 
 # Auxiliary Service
 
+`taskeyd`
 
 ## Service description
 ### Overview
@@ -246,7 +250,15 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+`taskeyd` is a small daemon that will run on target machines.
+
+It connects to the `taskey` API, downloads task definitions and it's own schedule, and then just executes those tasks based on the schedule.
+
+When a task is executed, its return code and output is recorded and uploaded back to the `taskey` API.
+
+Code is available in the main taskey repository, under [cmd/taskeyd/](https://github.com/LassiHeikkila/taskey/tree/main/cmd/taskeyd).
+
+[Demo recorded with Asciinema is available here](https://github.com/LassiHeikkila/taskey#taskeyd).
 
 ---
 
@@ -266,7 +278,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+This is already visible in the above diagrams where `machine` is mentioned.
 
 ---
 
