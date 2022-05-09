@@ -286,8 +286,6 @@ This is already visible in the above diagrams where `machine` is mentioned.
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||||
-||||
-||||
-||||
-||||
+|Web app implementation|Lassi Heikkilä|60h|
+|Taskeyd implementation (incl. scheduler logic)|Lassi Heikkilä|20h|
+|Documentation|Lassi Heikkilä|10h|
